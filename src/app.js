@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import {notFound,errorHandler} from "./middlewares/errorHandler.js"
+import userRoutes from "./routes/userRoutes.js";
 
 const app = express();
 
@@ -14,6 +15,8 @@ app.get("/", (req,res)=>{
         message: "Ticket Booking API is running..."
     })
 })
+
+app.use("/api/users",userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

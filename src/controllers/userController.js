@@ -45,7 +45,7 @@ const loginUser = async (req,res,next) => {
             throw new Error("Invalid email or password");
          }
 
-         const isMatch = await User.matchPassword(password);
+         const isMatch = await user.matchPassword(password);
          if(!isMatch){
             res.status(401);
             throw new Error("Invalid email or password");
